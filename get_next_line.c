@@ -59,22 +59,22 @@ char	*get_next_line(int fd)
 - ET qu'on ne soit pas a la fin du fichier (EOF check : return de read == 0)
 * ************************************************************************** */
 char	*cooking_stash(int fd, char *buff, char *stash,
-		ssize_t *ptr_vers_read_bytes)
+		ssize_t *read_bytes)
 {
 	char	*tmp;
 
 	while (!ft_strchr(stash, '\n'))
 	{
-		*ptr_vers_read_bytes = read(fd, buff, BUFFER_SIZE);
-		if (*ptr_vers_read_bytes < 0)
-			return (free(stash), NULL);
-		if (*ptr_vers_read_bytes == 0)
+		*read_bytes = read(fd, buff, BUFFER_SIZE);
+		if (*read_bytes < 0)
+			return (free(stash), stash = NULL, NULL);
+		if (*read_bytes == 0)
 		{
 			if (stash && stash[0] == '\0')
 				return (free(stash), stash = NULL, NULL);
 			return (stash);
 		}
-		buff[*ptr_vers_read_bytes] = '\0';
+		buff[*read_bytes] = '\0';
 		tmp = ft_strdup(stash);
 		if (stash && !tmp)
 			return (free(stash), stash = NULL, NULL);
@@ -96,7 +96,7 @@ juste apres '\n'
 3c. on return line
 4. si EOF cad pas de '\n' dans le stash
 4a. on assigne stash a line
-4b. on free line et on le fixe a NULL
+4b. on free stash et on le fixe a NULL
 4c. on return line
 * ************************************************************************** */
 char	*extract_and_clean(char **stash)
